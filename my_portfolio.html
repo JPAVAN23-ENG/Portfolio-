@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Showcase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* --- CSS VARIABLES & GLOBAL STYLES --- */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary-color: #64748b;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #334155;
+            --heading-color: #1e293b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+                0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --font-family: "Inter", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        button {
+            font-family: var(--font-family);
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: var(--surface-color);
+            color: var(--heading-color);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- PAGE-LEVEL STYLES --- */
+        .page {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- GALLERY VIEW --- */
+        #gallery-view header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        #gallery-view h1 {
+            font-size: 3rem;
+            color: var(--heading-color);
+            margin-bottom: 0.5rem;
+        }
+        #gallery-view .subtitle {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+        }
+        #portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-card {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+                0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .portfolio-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: var(--border-color);
+        }
+        .portfolio-card-content {
+            padding: 1.5rem;
+        }
+        .portfolio-card-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin: 0 0 0.25rem;
+        }
+        .portfolio-card-title {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* --- PORTFOLIO DETAIL VIEW --- */
+        #portfolio-view .portfolio-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .portfolio-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--surface-color);
+            box-shadow: var(--shadow-md);
+        }
+        .portfolio-header-info h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: var(--heading-color);
+        }
+        .portfolio-header-info h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        .portfolio-section {
+            margin-bottom: 3rem;
+        }
+        .portfolio-section h3 {
+            font-size: 2rem;
+            color: var(--heading-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0;
+            list-style-type: none;
+        }
+        .skills-list li {
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .project-item {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .project-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-item-content {
+            padding: 1.5rem;
+        }
+        .project-item h4 {
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem;
+            color: var(--heading-color);
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        .portfolio-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- EDITOR VIEW --- */
+        .editor-form {
+            max-width: 800px;
+            margin: auto;
+        }
+        .form-section {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+        .form-section h3 {
+            font-size: 1.5rem;
+            margin: 0 0 1.5rem;
+            color: var(--heading-color);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .project-editor-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .btn-delete {
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            padding: 0.5rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        .editor-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        #profilePicPreview {
+            box-shadow: var(--shadow-md);
+            border-radius: 50%;
+            max-width: 150px;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- GALLERY PAGE -->
+    <div id="gallery-view" class="page">
+        <div class="container">
+            <header>
+                <h1>Portfolio Showcase</h1>
+                <p class="subtitle">
+                    Discover the amazing work from our talented community.
+                </p>
+                <button
+                    id="create-new-btn"
+                    class="btn-primary"
+                    style="margin-top: 1rem; font-size: 1.1rem"
+                >
+                    + Create Your Portfolio
+                </button>
+            </header>
+            <main>
+                <div id="portfolio-grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO DETAIL PAGE -->
+    <div id="portfolio-view" class="page hidden">
+        <div class="container">
+            <div class="portfolio-actions">
+                <button id="back-to-gallery-btn" class="btn-secondary">
+                    &larr; Back to Gallery
+                </button>
+                <button id="edit-portfolio-btn" class="btn-primary">
+                    Edit This Portfolio
+                </button>
+                <button
+                    id="delete-portfolio-btn"
+                    class="btn-delete"
+                    style="position: static; background: #fee2e2; color: #ef4444"
+                >
+                    Delete Portfolio
+                </button>
+            </div>
+            <header class="portfolio-header">
+                <img
+                    id="portfolio-pic"
+                    class="portfolio-pic"
+                    src=""
+                    alt="Profile picture"
+                />
+                <div class="portfolio-header-info">
+                    <h1 id="portfolio-name"></h1>
+                    <h2 id="portfolio-title"></h2>
+                </div>
+            </header>
+            <main>
+                <section class="portfolio-section" id="about-section">
+                    <h3>About Me</h3>
+                    <p id="portfolio-about"></p>
+                </section>
+                <section class="portfolio-section" id="skills-section">
+                    <h3>Skills</h3>
+                    <ul id="portfolio-skills" class="skills-list"></ul>
+                </section>
+                <section class="portfolio-section" id="projects-section">
+                    <h3>Projects</h3>
+                    <div id="portfolio-projects" class="projects-grid"></div>
+                </section>
+                <section class="portfolio-section" id="contact-section">
+                    <h3>Contact & Links</h3>
+                    <div id="portfolio-social" class="social-links"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- EDITOR PAGE -->
+    <div id="editor-view" class="page hidden">
+        <div class="container">
+            <form id="portfolio-form" class="editor-form">
+                <input type="hidden" id="portfolio-id" />
+
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            required
+                            placeholder="e.g., Jane Doe"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Professional Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            required
+                            placeholder="e.g., Senior Web Developer"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePicFile">Profile Picture</label>
+                        <input
+                            type="file"
+                            id="profilePicFile"
+                            accept="image/*"
+                        />
+                        <img
+                            id="profilePicPreview"
+                            src=""
+                            alt="Profile Preview"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="about">About Me</label>
+                        <textarea
+                            id="about"
+                            rows="5"
+                            placeholder="Tell everyone a bit about yourself..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Skills</h3>
+                    <div class="form-group">
+                        <label for="skills"
+                            >Enter your skills (comma-separated)</label
+                        >
+                        <input
+                            type="text"
+                            id="skills"
+                            placeholder="e.g., HTML, CSS, JavaScript, React"
+                        />
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Social Links</h3>
+                    <div class="form-group">
+                        <label for="github">GitHub Profile URL</label>
+                        <input
+                            type="url"
+                            id="github"
+                            placeholder="https://github.com/your-username"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile URL</label>
+                        <input
+                            type="url"
+                            id="linkedin"
+                            placeholder="https://linkedin.com/in/your-profile"
+                        />
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Projects</h3>
+                    <div id="projects-editor-container"></div>
+                    <button
+                        type="button"
+                        id="add-project-btn"
+                        class="btn-secondary"
+                    >
+                        + Add Project
+                    </button>
+                </div>
+
+                <div class="editor-actions">
+                    <button type="button" id="cancel-edit-btn" class="btn-secondary">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Save and Publish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- STATE MANAGEMENT ---
+            const state = {
+                currentPage: "gallery", // 'gallery', 'portfolio', 'editor'
+                currentPortfolioId: null,
+                portfolios: [],
+            };
+
+            // --- DOM SELECTORS ---
+            const pages = {
+                gallery: document.getElementById("gallery-view"),
+                portfolio: document.getElementById("portfolio-view"),
+                editor: document.getElementById("editor-view"),
+            };
+
+            const portfolioGrid = document.getElementById("portfolio-grid");
+            const portfolioForm = document.getElementById("portfolio-form");
+
+            const profilePicFileInput = document.getElementById("profilePicFile");
+            const profilePicPreview = document.getElementById("profilePicPreview");
+
+            // --- DATA HANDLING (LocalStorage) ---
+            const dataManager = {
+                load: () => {
+                    const data = localStorage.getItem("portfolioPlatformData");
+                    if (data) {
+                        state.portfolios = JSON.parse(data);
+                    } else {
+                        // Load default data if nothing is saved
+                        state.portfolios = [
+                            {
+                                id: "default-1",
+                                name: "Alex Johnson",
+                                title: "UX/UI Designer",
+                                profilePicUrl:
+                                    "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop",
+                                about:
+                                    "Creative designer with a passion for building intuitive and beautiful user experiences. Over 5 years of experience in the field.",
+                                skills: ["Figma", "Sketch", "Adobe XD", "User  Research"],
+                                socialLinks: { github: "#", linkedin: "#" },
+                                projects: [
+                                    {
+                                        title: "Mobile Banking App",
+                                        desc: "A concept design for a modern mobile banking application.",
+                                        img: "https://images.unsplash.com/photo-1580974928064-7b2fce1a3ea7?q=80&w=2070&auto=format&fit=crop",
+                                    },
+                                    {
+                                        title: "Travel Website Redesign",
+                                        desc: "Redesigned a popular travel booking website to improve user flow and conversion rates.",
+                                        img: "https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=1931&auto=format&fit=crop",
+                                    },
+                                ],
+                            },
+                        ];
+                        dataManager.save();
+                    }
+                },
+                save: () => {
+                    localStorage.setItem(
+                        "portfolioPlatformData",
+                        JSON.stringify(state.portfolios)
+                    );
+                },
+                getPortfolio: (id) => state.portfolios.find((p) => p.id === id),
+                savePortfolio: (portfolioData) => {
+                    const index = state.portfolios.findIndex(
+                        (p) => p.id === portfolioData.id
+                    );
+                    if (index > -1) {
+                        state.portfolios[index] = portfolioData; // Update existing
+                    } else {
+                        portfolioData.id = `user-${Date.now()}`; // Create new
+                        state.portfolios.push(portfolioData);
+                    }
+                    dataManager.save();
+                    return portfolioData.id;
+                },
+                deletePortfolio: (id) => {
+                    state.portfolios = state.portfolios.filter((p) => p.id !== id);
+                    dataManager.save();
+                },
+            };
+
+            // --- NAVIGATION ---
+            function navigate(page, portfolioId = null) {
+                state.currentPage = page;
+                state.currentPortfolioId = portfolioId;
+
+                Object.values(pages).forEach((p) => p.classList.add("hidden"));
+                pages[page].classList.remove("hidden");
+                if (page === "gallery") renderGallery();
+                if (page === "portfolio") renderPortfolioDetail(portfolioId);
+                if (page === "editor") renderEditor(portfolioId);
+
+                window.scrollTo(0, 0);
+            }
+
+            // --- RENDER FUNCTIONS ---
+            function renderGallery() {
+                portfolioGrid.innerHTML = "";
+                if (state.portfolios.length === 0) {
+                    portfolioGrid.innerHTML =
+                        "<p>No portfolios yet. Be the first to create one!</p>";
+                    return;
+                }
+                state.portfolios.forEach((p) => {
+                    const card = document.createElement("div");
+                    card.className = "portfolio-card";
+                    card.dataset.id = p.id;
+                    card.innerHTML = `
+                        <img src="${
+                            p.profilePicUrl ||
+                            "https://placehold.co/600x400/e2e8f0/334155?text=No+Image"
+                        }" alt="${p.name}" class="portfolio-card-img" />
+                        <div class="portfolio-card-content">
+                            <h3 class="portfolio-card-name">${p.name}</h3>
+                            <p class="portfolio-card-title">${p.title}</p>
+                        </div>
+                    `;
+                    card.addEventListener("click", () => navigate("portfolio", p.id));
+                    portfolioGrid.appendChild(card);
+                });
+            }
+
+            function renderPortfolioDetail(id) {
+                const p = dataManager.getPortfolio(id);
+                if (!p) {
+                    navigate("gallery");
+                    return;
+                }
+
+                document.getElementById("portfolio-pic").src =
+                    p.profilePicUrl ||
+                    "https://placehold.co/300x300/e2e8f0/334155?text=No+Image";
+                document.getElementById("portfolio-name").textContent = p.name;
+                document.getElementById("portfolio-title").textContent = p.title;
+                document.getElementById("portfolio-about").textContent = p.about;
+
+                const skillsList = document.getElementById("portfolio-skills");
+                skillsList.innerHTML = p.skills.map((skill) => `<li>${skill}</li>`).join("");
+
+                const projectsGrid = document.getElementById("portfolio-projects");
+                projectsGrid.innerHTML = p.projects
+                    .map(
+                        (proj) => `
+                    <div class="project-item">
+                        <img src="${
+                            proj.img ||
+                            "https://placehold.co/600x400/e2e8f0/334155?text=No+Project+Image"
+                        }" alt="${proj.title}" />
+                        <div class="project-item-content">
+                            <h4>${proj.title}</h4>
+                            <p>${proj.desc}</p>
+                        </div>
+                    </div>
+                `
+                    )
+                    .join("");
+
+                const socialLinks = document.getElementById("portfolio-social");
+                socialLinks.innerHTML = "";
+                if (p.socialLinks.github)
+                    socialLinks.innerHTML += `<a href="${p.socialLinks.github}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+                if (p.socialLinks.linkedin)
+                    socialLinks.innerHTML += `<a href="${p.socialLinks.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`;
+            }
+
+            function renderEditor(id = null) {
+                portfolioForm.reset();
+                document.getElementById("portfolio-id").value = "";
+                const projectsContainer = document.getElementById("projects-editor-container");
+                projectsContainer.innerHTML = "";
+                profilePicFileInput.value = "";
+                profilePicPreview.src = "";
+                profilePicPreview.style.display = "none";
+                delete profilePicFileInput.dataset.base64;
+
+                if (id) {
+                    const p = dataManager.getPortfolio(id);
+                    if (!p) return;
+                    document.getElementById("portfolio-id").value = p.id;
+                    document.getElementById("name").value = p.name;
+                    document.getElementById("title").value = p.title;
+                    document.getElementById("about").value = p.about;
+                    document.getElementById("skills").value = p.skills.join(", ");
+                    document.getElementById("github").value = p.socialLinks.github || "";
+                    document.getElementById("linkedin").value = p.socialLinks.linkedin || "";
+
+                    if (p.profilePicUrl) {
+                        profilePicPreview.src = p.profilePicUrl;
+                        profilePicPreview.style.display = "block";
+                        profilePicFileInput.dataset.base64 = p.profilePicUrl;
+                    }
+
+                    p.projects.forEach(addProjectEditorCard);
+                } else {
+                    addProjectEditorCard(); // Add one blank project card to start
+                }
+            }
+
+            function addProjectEditorCard(project = { title: "", desc: "", img: "" }) {
+                const container = document.getElementById("projects-editor-container");
+                const card = document.createElement("div");
+                card.className = "project-editor-card";
+                card.innerHTML = `
+                    <button type="button" class="btn-delete" onclick="this.parentElement.remove()">×</button>
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" class="project-title" value="${project.title}" placeholder="e.g., Awesome App" />
+                    </div>
+                    <div class="form-group">
+                        <label>Project Image URL</label>
+                        <input type="url" class="project-img" value="${project.img}" placeholder="https://..." />
+                    </div>
+                    <div class="form-group">
+                        <label>Project Description</label>
+                        <textarea class="project-desc" rows="3">${project.desc}</textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+
+            // --- EVENT LISTENERS ---
+            profilePicFileInput.addEventListener("change", () => {
+                const file = profilePicFileInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        profilePicPreview.src = e.target.result;
+                        profilePicPreview.style.display = "block";
+                        profilePicFileInput.dataset.base64 = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    profilePicPreview.src = "";
+                    profilePicPreview.style.display = "none";
+                    delete profilePicFileInput.dataset.base64;
+                }
+            });
+
+            document.getElementById("create-new-btn").addEventListener("click", () =>
+                navigate("editor")
+            );
+            document
+                .getElementById("back-to-gallery-btn")
+                .addEventListener("click", () => navigate("gallery"));
+            document
+                .getElementById("cancel-edit-btn")
+                .addEventListener("click", () => {
+                    if (state.currentPortfolioId) navigate("portfolio", state.currentPortfolioId);
+                    else navigate("gallery");
+                });
+            document
+                .getElementById("edit-portfolio-btn")
+                .addEventListener("click", () => navigate("editor", state.currentPortfolioId));
+            document.getElementById("add-project-btn").addEventListener("click", () =>
+                addProjectEditorCard()
+            );
+
+            document.getElementById("delete-portfolio-btn").addEventListener("click", () => {
+                if (
+                    confirm("Are you sure you want to permanently delete this portfolio?")
+                ) {
+                    dataManager.deletePortfolio(state.currentPortfolioId);
+                    navigate("gallery");
+                }
+            });
+
+            portfolioForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const projects = [];
+                document.querySelectorAll(".project-editor-card").forEach((card) => {
+                    projects.push({
+                        title: card.querySelector(".project-title").value,
+                        desc: card.querySelector(".project-desc").value,
+                        img: card.querySelector(".project-img").value,
+                    });
+                });
+                const portfolioData = {
+                    id: document.getElementById("portfolio-id").value,
+                    name: document.getElementById("name").value,
+                    title: document.getElementById("title").value,
+                    profilePicUrl: profilePicFileInput.dataset.base64 || "",
+                    about: document.getElementById("about").value,
+                    skills: document
+                        .getElementById("skills")
+                        .value.split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    socialLinks: {
+                        github: document.getElementById("github").value,
+                        linkedin: document.getElementById("linkedin").value,
+                    },
+                    projects: projects,
+                };
+                const newId = dataManager.savePortfolio(portfolioData);
+                navigate("portfolio", newId);
+            });
+
+            // --- INITIALIZATION ---
+            function init() {
+                dataManager.load();
+                navigate("gallery");
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
